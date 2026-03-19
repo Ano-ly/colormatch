@@ -1,0 +1,19 @@
+{
+  "name": "colormatch",
+  "version": "1.0.0",
+  "description": "Match colors based on color wheel",
+  "keywords": [
+    "color",
+    "match"
+  ],
+  "license": "ISC",
+  "author": "UVERE Amarachi Catherine",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "colord": "^2.9.3"
+  }
+}
