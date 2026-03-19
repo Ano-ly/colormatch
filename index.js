@@ -1,4 +1,15 @@
-const colord = require("colord");
+const colord = require("colord").colord;
+
+const convertFromHsl = (hsl, format = 'hsl') => { 
+    const {h, s, l} = hsl;
+    const f = format.toLowerCase();
+    
+    if (f === 'hsl') return `hsl(${h}, ${s}%, ${l}%)`;
+    if (f === 'rgb') return colord(hsl).toRgbString();
+    if (f === 'hex') return colord(hsl).toHex();
+    
+    throw new Error("Invalid format. Use 'hsl', 'rgb', or 'hex'.");
+}
 
 function calculateHarmonies(hsl, format) {
   const rules = {
@@ -10,28 +21,31 @@ function calculateHarmonies(hsl, format) {
         { ...hsl, l: Math.max(hsl.l - 20, 0) }
     ]
   };
+
   const results = {};
   for (const [type, values] of Object.entries(rules)) {
     results[type] = values.map(val => {
         const targetHsl = typeof val === 'number' ? { ...hsl, h: val } : val;
-        return convert.fromHsl(targetHsl, format);
+        return convertFromHsl(targetHsl, format);
     });
   }
   return results;
 }
 
-const convertFromHsl = (hsl, format) => {
-    if (format === 'HSL') return `hsl(${h}, ${s}%, ${l}%)`;
-    if (format === 'RGB') return colord(hsl).toRgbString();
-    if (format === 'HEX') return colord(hsl).toHslString();
-    return `hsl(${h}, ${s}%, ${l}%)`;
-}
-
 function getOneMatch(color, format) {
-  return calculateHarmonies(colord(color).toHsl(), format);
+  const colorInstance = colord(color);
+  if (!colorInstance.isValid()) {
+    throw new Error(`'${color}' is not a valid color format.`);
+  }
+
+  return calculateHarmonies(colorInstance.toHsl(), format);
 }
 
 function getMatch(colors, format) {
+  if (!Array.isArray(colors)) {
+    throw new Error("The first argument must be an array of color strings.");
+  }
+
   const combinedResults = { complementary: [], analogous: [], triadic: [], monochromatic: [] };
   colors.forEach(c => {
     const res = getOneMatch(c, format);
