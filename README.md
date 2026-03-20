@@ -1,6 +1,6 @@
 # Colormatch
 
-A lightweight Node.js utility for generating color harmonies from one or multiple colors. Supports multiple output formats including **HSL**, **RGB**, and **HEX**.
+A Node.js library for generating color harmonies from one or multiple colors. Supports multiple output formats including **HSL**, **RGB**, and **HEX**.
 
 ---
 
