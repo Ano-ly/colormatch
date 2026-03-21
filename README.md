@@ -1,4 +1,4 @@
-# Colormatch
+# Colormatcher
 
 A Node.js library for generating color harmonies from one or multiple colors. Supports multiple output formats including **HSL**, **RGB**, and **HEX**.
 
@@ -139,4 +139,4 @@ The library throws errors in the following cases:
 
 ## 📄 License
 
-MIT
+ISC
